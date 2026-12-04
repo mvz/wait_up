@@ -22,26 +22,26 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+      - name: Ensure all apt packages can be found
+        run: sudo apt-get update
       - name: Install non-ruby dependencies
         run: |
-          # Ensure all packages can be found
-          sudo apt-get update
-          # Needed for gtk3 gem
-          sudo apt-get install libgtk-3-dev
-          # Prevent conflict with libunwind-dev, needed by libgstreamer1.0-dev
-          sudo apt-get remove libunwind-14-dev
-          # Needed for gstreamer gem
-          sudo apt-get install libgstreamer1.0-dev
+          # Needed for gobject-introspection, gtk3 and gstreamer gem, respectively
+          sudo apt-get install --no-install-recommends \
+            libgirepository-1.0-dev \
+            libgtk-3-dev \
+            libgstreamer1.0-dev
           # Needed to set up sound player pipeline
-          sudo apt-get install gstreamer1.0-plugins-base
-          sudo apt-get install gstreamer1.0-plugins-good
-          sudo apt-get install gstreamer1.0-plugins-bad
+          sudo apt-get install --no-install-recommends \
+            gstreamer1.0-plugins-base \
+            gstreamer1.0-plugins-good \
+            gstreamer1.0-plugins-bad
           # Needed for GstAudio-1.0.typelib
-          sudo apt-get install gir1.2-gst-plugins-base-1.0
+          sudo apt-get install --no-install-recommends gir1.2-gst-plugins-base-1.0
           # Needed to play sound
-          sudo apt-get install pulseaudio
+          sudo apt-get install --no-install-recommends pulseaudio
           # Provides xvfb-run
-          sudo apt-get install xvfb
+          sudo apt-get install --no-install-recommends xvfb
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -57,16 +57,14 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+      - name: Ensure all apt packages can be found
+        run: sudo apt-get update
       - name: Install non-ruby dependencies
         run: |
-          # Ensure all packages can be found
-          sudo apt-get update
-          # Needed for gtk3 gem
-          sudo apt-get install libgtk-3-dev
-          # Prevent conflict with libunwind-dev, needed by libgstreamer1.0-dev
-          sudo apt-get remove libunwind-14-dev
-          # Needed for gstreamer gem
-          sudo apt-get install libgstreamer1.0-dev
+          # Needed for gtk3 and gstreamer gem, respectively
+          sudo apt-get install --no-install-recommends \
+            libgtk-3-dev \
+            libgstreamer1.0-dev
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
